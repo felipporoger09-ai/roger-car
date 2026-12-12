@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROGER CAR | Compra, venda e intermediação de veículos</title>
+  <meta name="description" content="ROGER CAR: compra, venda e intermediação de veículos em Castanhal e região.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090909;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292316;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; letter-spacing: 3px; }
+    .logo span { color: #d5ad55; }
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #d5ad55; }
+    .hero {
+      min-height: 440px;
+      padding: 90px 7%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(90deg, #090909 25%, #17130b 100%);
+    }
+    .tag { color: #d5ad55; letter-spacing: 3px; font-size: 12px; }
+    h1 { font-size: clamp(38px, 7vw, 65px); line-height: 1.1; margin: 18px 0; }
+    h1 span { color: #d5ad55; }
+    .hero p { max-width: 520px; color: #bbb; margin-bottom: 28px; }
+    .btn {
+      display: inline-block;
+      background: #c9a34e;
+      color: #111;
+      padding: 13px 23px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: bold;
+      width: fit-content;
+    }
+    section { padding: 65px 7%; }
+    .section-title { font-size: 30px; margin-bottom: 10px; }
+    .section-title span { color: #d5ad55; }
+    .sub { color: #aaa; margin-bottom: 30px; }
+    .vehicles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .vehicle {
+      background: #151515;
+      border: 1px solid #30291b;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .vehicle img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: #222;
+    }
+    .vehicle-info { padding: 18px; }
+    .vehicle-info h3 { margin-bottom: 5px; }
+    .price { color: #d5ad55; font-size: 21px; font-weight: bold; margin: 10px 0; }
+    .status { color: #aaa; font-size: 12px; }
+    .about {
+      background: #111;
+      border-top: 1px solid #292316;
+      border-bottom: 1px solid #292316;
+    }
+    .about p { max-width: 700px; color: #bbb; margin-top: 15px; }
+    .contact { text-align: center; }
+    .contact p { color: #bbb; margin: 12px 0 25px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      border-top: 1px solid #292316;
+      font-size: 13px;
+    }
+    @media (max-width: 600px) {
+      header { justify-content: center; }
+      nav a { margin: 0 7px; }
+      .hero { padding-top: 65px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ROGER <span>CAR</span></div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#veiculos">Veículos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="tag">CASTANHAL – PARÁ E REGIÃO</div>
+      <h1>Seu próximo carro<br>está <span>aqui.</span></h1>
+      <p>Compra, venda e intermediação de veículos com atendimento direto e confiança em cada negociação.</p>
+      <a class="btn" href="#veiculos">VER VEÍCULOS</a>
+    </section>
+
+    <section id="veiculos">
+      <h2 class="section-title">Nossos <span>veículos</span></h2>
+      <p class="sub">Confira os veículos disponíveis. Novas oportunidades em breve!</p>
+      <div class="vehicles" id="lista-veiculos"></div>
+    </section>
+
+    <section class="about" id="sobre">
+      <h2 class="section-title">Sobre a <span>ROGER CAR</span></h2>
+      <p>Trabalhamos com compra, venda e intermediação de veículos em Castanhal e região. Nosso objetivo é aproximar compradores e vendedores, oferecendo atendimento transparente e personalizado.</p>
+    </section>
+
+    <section class="contact" id="contato">
+      <h2 class="section-title">Vamos encontrar seu <span>próximo carro?</span></h2>
+      <p>Entre em contato para consultar veículos ou anunciar o seu.</p>
+      <a class="btn" id="whatsapp" href="#" target="_blank">FALAR PELO WHATSAPP</a>
+    </section>
+  </main>
+
+  <footer>© 2026 ROGER CAR — Castanhal, Pará. Todos os direitos reservados.</footer>
+
+  <script>
+    // Troque pelo WhatsApp comercial do Roger, com código do país e DDD.
+    const whatsapp = "5591999999999";
+
+    // Cadastre os veículos aqui quando tiver anúncios.
+    const veiculos = [];
+
+    document.getElementById("whatsapp").href =
+      "https://wa.me/" + whatsapp + "?text=" +
+      encodeURIComponent("Olá! Vim pelo site da ROGER CAR e gostaria de informações.");
+
+    const lista = document.getElementById("lista-veiculos");
+
+    if (veiculos.length === 0) {
+      lista.innerHTML = `
+        <div class="vehicle-info">
+          <h3>Em breve, novidades!</h3>
+          <p class="sub">Estamos preparando nosso catálogo de veículos. Entre em contato para consultar as oportunidades disponíveis.</p>
+        </div>`;
+    } else {
+      veiculos.forEach(carro => {
+        lista.innerHTML += `
+          <article class="vehicle">
+            <img src="${carro.foto}" alt="${carro.nome}">
+            <div class="vehicle-info">
+              <h3>${carro.nome}</h3>
+              <p>${carro.descricao}</p>
+              <div class="price">${carro.preco}</div>
+              <p class="status">${carro.status || "Consulte disponibilidade"}</p>
+              <a class="btn" target="_blank"
+                href="https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Tenho interesse no " + carro.nome)}">
+                TENHO INTERESSE
+              </a>
+            </div>
+          </article>`;
+      });
+    }
+  </script>
+</body>
+</html>
