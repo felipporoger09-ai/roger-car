@@ -140,52 +140,93 @@
 
   <footer>© 2026 ROGER CAR — Castanhal, Pará. Todos os direitos reservados.</footer>
 
-  <script>
-    // Troque pelo WhatsApp comercial do Roger, com código do país e DDD.
-  const whatsapp = "5591999196757"
-    // Cadastre os veículos aqui quando tiver anúncios.
-    const veiculos = [
-  {
-    nome: "Chevrolet Cruze LT",
-    ano: "2018",
-    cambio: "Automático",
-    preco: "Consulte o preço",
-    imagem: "",
-    descricao: "Chevrolet Cruze LT 2018 automático. Entre em contato para consultar disponibilidade e informações."
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://hqfouhbvotleytjqefmc.supabase.co";
+const SUPABASE_KEY = "https://hqfouhbvotleytjqefmc.supabase.co";
+
+const banco = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const whatsapp = "5591999196757";
+
+document.getElementById("whatsapp").href =
+  "https://wa.me/" + whatsapp + "?text=" +
+  encodeURIComponent("Olá! Vim pelo site da ROGER CAR.");
+
+const lista = document.getElementById("lista-veiculos");
+
+function escapar(texto) {
+  return String(texto ?? "").replace(/[&<>"']/g, letra => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[letra]);
+}
+
+async function carregarVeiculos() {
+  lista.innerHTML = "<p class='sub'>Carregando veículos...</p>";
+
+  let resultado;
+
+  for (const tabela of ["veiculos", "veículos", "Veículos"]) {
+    resultado = await banco
+      .from(tabela)
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (!resultado.error) break;
   }
-];
 
-    document.getElementById("whatsapp").href =
-      "https://wa.me/" + whatsapp + "?text=" +
-      encodeURIComponent("Olá! Vim pelo site da ROGER CAR e gostaria de informações.");
+  if (resultado.error) {
+    console.error(resultado.error);
+    lista.innerHTML =
+      "<p class='sub'>Não foi possível carregar os veículos. Verifique a conexão com o banco.</p>";
+    return;
+  }
 
-    const lista = document.getElementById("lista-veiculos");
+  const veiculos = resultado.data || [];
 
-    if (veiculos.length === 0) {
-      lista.innerHTML = `
+  if (veiculos.length === 0) {
+    lista.innerHTML = `
+      <div class="vehicle-info">
+        <h3>Em breve, novidades!</h3>
+        <p class="sub">Estamos preparando nosso catálogo.</p>
+      </div>`;
+    return;
+  }
+
+  lista.innerHTML = veiculos.map(carro => {
+    const foto = /^https?:\/\//i.test(carro.imagem || "")
+      ? escapar(carro.imagem)
+      : "";
+
+    return `
+      <article class="vehicle">
+        ${foto
+          ? `<img src="${foto}" alt="${escapar(carro.nome)}">`
+          : `<div style="height:175px;background:#222"></div>`}
         <div class="vehicle-info">
-          <h3>Em breve, novidades!</h3>
-          <p class="sub">Estamos preparando nosso catálogo de veículos. Entre em contato para consultar as oportunidades disponíveis.</p>
-        </div>`;
-    } else {
-      veiculos.forEach(carro => {
-        lista.innerHTML += `
-          <article class="vehicle">
-            <img src="${carro.imagem}" alt="${carro.nome}">
-            <div class="vehicle-info">
-              <h3>${carro.nome}</h3>
-              <p>${carro.descricao}</p>
-              <div class="price">${carro.preco}</div>
-              <p class="status">${carro.status || "Consulte disponibilidade"}</p>
-              <a class="btn" target="_blank"
-                href="https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Tenho interesse no " + carro.nome)}">
-                TENHO INTERESSE
-              </a>
-            </div>
-          </article>`;
-      });
-    }
-  </script>
+          <h3>${escapar(carro.nome)}</h3>
+          <p>${escapar(carro.ano)} • ${escapar(carro.cambio)}</p>
+          <p>${escapar(carro.descricao)}</p>
+          <div class="price">${escapar(carro.preco)}</div>
+          <p class="status">${escapar(carro.status || "Consulte disponibilidade")}</p>
+          <a class="btn" target="_blank"
+            href="https://wa.me/${whatsapp}?text=${encodeURIComponent("Olá! Tenho interesse no " + carro.nome)}">
+            TENHO INTERESSE
+          </a>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+carregarVeiculos();
+</script>
 
 </body>
 </html>
